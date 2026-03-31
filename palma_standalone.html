@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slatkarnica Palma – Caffe &amp; Patisserie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8102e;
+    --red-dark: #9e0c24;
+    --red-light: #f5e6e9;
+    --black: #1a1008;
+    --cream: #fdf8f0;
+    --warm-white: #fffcf7;
+    --gold: #c9a84c;
+    --gray: #7a6a5a;
+    --light-gray: #ede8e0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--warm-white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(253,248,240,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--light-gray);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(200,16,46,.08); }
+  .nav-logo { height: 52px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--black); text-decoration: none; font-weight: 500;
+    position: relative; padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:0; left:0; width:0; height:1.5px;
+    background: var(--red); transition: width .3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cart {
+    background: var(--red); color: #fff;
+    border: none; cursor: pointer;
+    padding: 10px 20px; border-radius: 2px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .78rem; letter-spacing: .1em; font-weight: 600;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s;
+  }
+  .nav-cart:hover { background: var(--red-dark); }
+  .cart-badge {
+    background: #fff; color: var(--red);
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: .68rem; display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+  .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(200,16,46,.06) 0%, transparent 70%),
+      linear-gradient(160deg, var(--cream) 0%, var(--warm-white) 60%, #fef0e8 100%);
+    display: flex; align-items: center;
+    padding: 120px 5vw 80px;
+    gap: 6vw;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -100px; top: -100px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,16,46,.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { flex: 1; max-width: 560px; animation: fadeUp .9s ease both; }
+  .hero-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic; color: var(--red);
+    letter-spacing: .08em; margin-bottom: 16px; display: block;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.12; font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .hero-title span { color: var(--red); font-style: italic; }
+  .hero-desc {
+    font-size: .92rem; line-height: 1.85;
+    color: var(--gray); max-width: 440px; margin-bottom: 40px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--red); color: #fff; border: none; cursor: pointer;
+    padding: 14px 32px; font-family: 'Montserrat', sans-serif;
+    font-size: .82rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    border-radius: 2px; transition: background .2s, transform .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--black);
+    border: 1.5px solid var(--black); cursor: pointer;
+    padding: 14px 32px; font-family: 'Montserrat', sans-serif;
+    font-size: .82rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    border-radius: 2px; transition: all .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--black); color: #fff; }
+  .hero-image {
+    flex: 1; max-width: 520px;
+    display: flex; flex-direction: column; gap: 16px;
+    animation: fadeUp .9s .2s ease both;
+  }
+  .hero-cake-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px; gap: 12px; }
+  .hero-cake-card {
+    border-radius: 4px; overflow: hidden;
+    position: relative; background: var(--light-gray);
+  }
+  .hero-cake-card:first-child { grid-row: 1 / 3; }
+  .hero-cake-emoji {
+    font-size: 5rem; display: flex; align-items: center; justify-content: center;
+    height: 100%;
+    background: linear-gradient(135deg, var(--cream), #fde8d8);
+  }
+  .hero-cake-card:first-child .hero-cake-emoji { font-size: 7rem; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 5vw; }
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .95rem; font-style: italic; color: var(--red);
+    letter-spacing: .08em; display: block; margin-bottom: 12px;
+    text-align: center;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    text-align: center; margin-bottom: 16px; line-height: 1.2;
+  }
+  .section-title span { color: var(--red); font-style: italic; }
+  .section-subtitle {
+    text-align: center; color: var(--gray);
+    font-size: .9rem; line-height: 1.8; max-width: 500px;
+    margin: 0 auto 64px;
+  }
+  .divider {
+    width: 60px; height: 2px; background: var(--red);
+    margin: 20px auto 0;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--cream); }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 56px; }
+  .cat-card {
+    background: var(--warm-white);
+    border: 1.5px solid transparent;
+    border-radius: 4px; padding: 28px 20px;
+    text-align: center; cursor: pointer;
+    transition: all .25s;
+  }
+  .cat-card:hover, .cat-card.active {
+    border-color: var(--red);
+    box-shadow: 0 8px 32px rgba(200,16,46,.1);
+    transform: translateY(-3px);
+  }
+  .cat-card.active { background: var(--red); color: #fff; }
+  .cat-icon { font-size: 2.6rem; margin-bottom: 12px; display: block; }
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+  }
+  .cat-count { font-size: .75rem; color: var(--gray); margin-top: 4px; }
+  .cat-card.active .cat-count { color: rgba(255,255,255,.7); }
+
+  /* ── PRODUCT GRID ── */
+  .products-section { background: var(--warm-white); }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+  .product-card {
+    background: var(--cream);
+    border-radius: 6px; overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+    border: 1px solid var(--light-gray);
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(26,16,8,.12);
+  }
+  .product-img {
+    height: 200px; background: linear-gradient(135deg, #fde8d8, #fdf0e4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative;
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--red); color: #fff;
+    font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .product-body { padding: 20px 22px 24px; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 6px;
+  }
+  .product-desc { font-size: .8rem; color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--red);
+  }
+  .product-price span { font-size: .75rem; font-weight: 400; color: var(--gray); }
+  .add-btn {
+    background: var(--black); color: #fff; border: none; cursor: pointer;
+    width: 38px; height: 38px; border-radius: 50%;
+    font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .2s;
+  }
+  .add-btn:hover { background: var(--red); transform: scale(1.1); }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: var(--black); color: #fff; }
+  .how-section .section-title { color: #fff; }
+  .how-section .section-subtitle { color: rgba(255,255,255,.5); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+  .step { text-align: center; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700; color: var(--red);
+    line-height: 1; margin-bottom: 12px;
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; margin-bottom: 10px;
+  }
+  .step-desc { font-size: .82rem; color: rgba(255,255,255,.55); line-height: 1.75; }
+
+  /* ── ORDER MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(26,16,8,.6); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm-white); border-radius: 8px;
+    width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    padding: 40px; position: relative;
+    animation: modalIn .3s ease both;
+  }
+  @keyframes modalIn { from { opacity:0; transform: scale(.96) translateY(10px); } to { opacity:1; transform: none; } }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer;
+    color: var(--gray); transition: color .2s;
+  }
+  .modal-close:hover { color: var(--red); }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; margin-bottom: 8px;
+  }
+  .modal-subtitle { font-size: .83rem; color: var(--gray); margin-bottom: 28px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: .75rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 8px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--light-gray); border-radius: 3px;
+    font-family: 'Montserrat', sans-serif; font-size: .88rem;
+    background: var(--cream); color: var(--black);
+    transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--red);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pay-option {
+    border: 2px solid var(--light-gray); border-radius: 4px;
+    padding: 16px; cursor: pointer; transition: all .2s; text-align: center;
+  }
+  .pay-option:hover { border-color: var(--red); }
+  .pay-option.selected { border-color: var(--red); background: var(--red-light); }
+  .pay-option-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+  .pay-option-title { font-size: .82rem; font-weight: 600; display: block; }
+  .pay-option-sub { font-size: .72rem; color: var(--gray); display: block; margin-top: 3px; }
+  .pay-option.selected .pay-option-sub { color: var(--red); }
+  .card-fields { display: none; margin-top: 20px; }
+  .card-fields.visible { display: block; }
+  .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .order-summary { background: var(--cream); border-radius: 4px; padding: 20px; margin-bottom: 24px; }
+  .order-summary-title { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 14px; }
+  .summary-item { display: flex; justify-content: space-between; font-size: .83rem; margin-bottom: 8px; color: var(--gray); }
+  .summary-total { display: flex; justify-content: space-between; font-weight: 700; font-size: .95rem; border-top: 1px solid var(--light-gray); padding-top: 12px; margin-top: 12px; }
+  .komercijalna-note {
+    background: #fffbe6; border: 1px dashed var(--gold);
+    border-radius: 4px; padding: 14px 16px;
+    font-size: .78rem; color: #7a6010;
+    margin-bottom: 20px; display: flex; gap: 10px; align-items: flex-start;
+  }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    display: none; position: fixed; inset: 0; z-index: 1500;
+    background: rgba(26,16,8,.5);
+  }
+  .cart-overlay.open { display: block; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: -420px; width: 400px; max-width: 95vw;
+    height: 100vh; background: var(--warm-white);
+    z-index: 1600; transition: right .35s cubic-bezier(.4,0,.2,1);
+    display: flex; flex-direction: column;
+    box-shadow: -8px 0 40px rgba(26,16,8,.15);
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-header {
+    padding: 28px 24px 20px; border-bottom: 1px solid var(--light-gray);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .cart-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px 24px; }
+  .cart-empty { text-align: center; padding: 60px 0; color: var(--gray); }
+  .cart-empty span { font-size: 3rem; display: block; margin-bottom: 16px; }
+  .cart-item {
+    display: flex; gap: 14px; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--light-gray);
+  }
+  .cart-item-emoji { font-size: 2.2rem; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: .88rem; margin-bottom: 2px; }
+  .cart-item-price { font-size: .8rem; color: var(--red); font-weight: 600; }
+  .cart-item-qty { display: flex; align-items: center; gap: 10px; }
+  .qty-btn {
+    background: var(--light-gray); border: none; width: 26px; height: 26px;
+    border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex;
+    align-items: center; justify-content: center; transition: background .2s;
+  }
+  .qty-btn:hover { background: var(--red); color: #fff; }
+  .qty-num { font-size: .85rem; font-weight: 600; min-width: 20px; text-align: center; }
+  .cart-footer { padding: 20px 24px; border-top: 1px solid var(--light-gray); }
+  .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+  .cart-total span:last-child { color: var(--red); font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+  .checkout-btn {
+    width: 100%; background: var(--red); color: #fff; border: none; cursor: pointer;
+    padding: 16px; font-family: 'Montserrat', sans-serif;
+    font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    border-radius: 3px; transition: background .2s;
+  }
+  .checkout-btn:hover { background: var(--red-dark); }
+
+  /* ── SUCCESS ── */
+  .success-modal {
+    display: none; position: fixed; inset: 0; z-index: 3000;
+    background: rgba(26,16,8,.7); align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .success-modal.open { display: flex; }
+  .success-box {
+    background: var(--warm-white); border-radius: 8px;
+    padding: 52px 44px; text-align: center; max-width: 460px; width: 100%;
+    animation: modalIn .3s ease both;
+  }
+  .success-icon { font-size: 4rem; display: block; margin-bottom: 20px; }
+  .success-box h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 12px; }
+  .success-box p { font-size: .88rem; color: var(--gray); line-height: 1.8; margin-bottom: 28px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); color: rgba(255,255,255,.6);
+    padding: 60px 5vw 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand img { height: 50px; filter: brightness(0) invert(1); margin-bottom: 16px; }
+  .footer-brand p { font-size: .82rem; line-height: 1.8; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    color: #fff; font-size: 1rem; margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; font-size: .82rem; }
+  .footer-col a { color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+  .footer-col a:hover { color: var(--red); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 24px; text-align: center; font-size: .75rem;
+  }
+  .footer-bottom span { color: var(--red); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: none; } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-mobile-toggle { display: block; }
+    nav.mobile-open .nav-links {
+      display: flex; flex-direction: column; gap: 0;
+      position: fixed; top: 72px; left: 0; right: 0;
+      background: var(--cream); padding: 20px 5vw;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .nav-links a { padding: 12px 0; font-size: .85rem; }
+    .hero { flex-direction: column; padding-top: 100px; }
+    .hero-image { max-width: 100%; }
+    .hero-cake-grid { grid-template-rows: 160px 160px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .payment-options { grid-template-columns: 1fr; }
+    .card-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <img src="data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAI1AzQDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIBQYCAwQBCf/EAEkQAAEDAwIEAwQIBQIEBAUFAQEAAgMEBQYHERIhMUETUWEIInGBFBUjMkJSkaEzYnKxwSTRFhdD4VSCkvElU3Si8DRjc4OUsv/EABsBAQACAwEBAAAAAAAAAAAAAAAEBQEGBwMC/8QAOBEAAgECBAMFCAIBBAIDAAAAAAECAwQFERIxBiFBExQiUXEyYYGhscHR4ULwkSMzUvEWJGJykv/aAAwDAQACEQMRAD8AtSiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIi8lxuVHbYTLX1MVPGOe8jgFhvLczGLk8luevdN1FuR6y2S3cUduY+tmHLce6z9Vo0+cZ1lspistNJBA7kPCYRy9XLxlcwXJcy3oYHdVFrmlCPnLkWArrlRUDC6tqoYGjnu94C0u8asYvbiWtqzUyD8MQ3/dR9b9I8jvDxNkF08IO5lpcXlbrZtHMcoQ01TZayQdTIeX6L511p+ysvU9u64bb/AO9Vc35RXL/Jrdx10aXFtrtTn+RkJWDm1Pza4kigt7owenBASpwt+K2S3gClttMzbvwArLRU8MQ2iiY34NAWOyqy9qQWI2FL/at8/wD7MrZJW6lXDnw3BoP5WcP+F5ZbHqJN70jbmf8Az/8AZWi2RO657yZ6LiFw9ijFfAqlNY87h5vjuu3o4lY2oOV0Z3ndd49u54lb/ZcJIo5BtIxrh5Ebr5dp5SPaPEz/AJUYlP4cryGkd7t3rY3Ds5yzdu1Ryqj2Ar2zt8pGgqyFxxmzXFpbV26nk274ARbIUAXZTUYqKyN0REX0eIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARFoWrebeHVx2Sg4hPV8nygdIx8VoqVHT5ll5e4fZyqzi1nb7Y5LUrfqBplrFcI2Wr6RkFDTjlS0xPFIfUqMZ3ue97nu4nO5uJ5lTLWVk9ZVS1NZK6aeU7ue47/slYVVfWqvbJHV8P0Q2FCLb8MuX9vciM5FVxLKXMlh7tiJCiWPFXJKF2kpiYGDiySY6j8oWKX0MHVbm9gjbFE2NvIAdVj0VzpwXkRqtarOtN1KjzZz2acWsjrfQxnBD2NhHJxSS2RkAHuFfXCv4hXBx5NhZu34lSXTUI1dGjuiXNkL6sJRi0vBn1ERWJrYREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARCsVf7/bbDRuqLpVRwsA5An3j8AsNpc2fUISnJRis2zKrC5Dk9ox+Ay3Osji8mA7uPwChfM9ZaysElPj0ZpYDy8d/wB8/DyWr4xhWQ5rVGplMzYHH36qpJ5/BRZXOb001mzYbfANEO2vp6I+XU23Kdaaype6nx2k8Jh5CWQbuPwCwVqwzL85qBU3SWaKmcd/EqSdtvRqmHDdNbJjbGyGIVlZ3mmG+x9B2W8AAAAAAAAAcgERFbHMgiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgC13J8Ps2SQubcaRhlI5SsGzx81sSLDipLJnpTqzpS103kytGdaV3PH+OqtvFXUA5nhHvsHqO6jg7g7EEEdQeyu6QC0ggEHqFFupGllLexJX2RraW4AEmMDZkv8A3UGra5c4G3YZxHm1Su//ANfn8ldByIIJDh0I6hSBhWqF3x5zIaxzq6gHIsefeaPQrRq+jqLfWS0tbC+GojOzmOGy6FEjKUHmjZ69vRuoaaiUk/7yLg4tlNsyaibUWydrjt70ROzmH1CzoVLrNda2zV8dZbZ3wTsO+7TyPoQrIaa6jUmUwilrOGmujB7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bHqJN70jbmf8Az/8AZWi2RO657yZ6LiFw9ijFfAqlNY87h5vjuu3o4lY2oOV0Z3ndd49u54lb/ZcJIo5BtIxrh5Ebr5dp5SPaPEz/AJUYlP4cryGkd7t3rY3Ds5yzdu1Ryqj2Ar2zt8pGgqyFxxmzXFpbV26nk274ARbIUAXZTUYqKyN0REX0eIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARFoWrebeHVx2Sg4hPV8nygdIx8VoqVHT5ll5e4fZyqzi1nb7Y5LUrfqBplrFcI2Wr6RkFDTjlS0xPFIfUqMZ3ue97nu4nO5uJ5lTLWVk9ZVS1NZK6aeU7ue47/slYVVfWqvbJHV8P0Q2FCLb8MuX9vciM5FVxLKXMlh7tiJCiWPFXJKF2kpiYGDiySY6j8oWKX0MHVbm9gjbFE2NvIAdVj0VzpwXkRqtarOtN1KjzZz2acWsjrfQxnBD2NhHJxSS2RkAHuFfXCv4hXBx5NhZu34lSXTUI1dGjuiXNkL6sJRi0vBn1ERWJrYREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARCsVf7/bbDRuqLpVRwsA5An3j8AsNpc2fUISnJRis2zKrC5Dk9ox+Ay3Osji8mA7uPwChfM9ZaysElPj0ZpYDy8d/wB8/DyWr4xhWQ5rVGplMzYHH36qpJ5/BRZXOb001mzYbfANEO2vp6I+XU23Kdaaype6nx2k8Jh5CWQbuPwCwVqwzL85qBU3SWaKmcd/EqSdtvRqmHDdNbJjbGyGIVlZ3mmG+x9B2W8AAAAAAAAAcgERFbHMgiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgC13J8Ps2SQubcaRhlI5SsGzx81sSLDipLJnpTqzpS103kytGdaV3PH+OqtvFXUA5nhHvsHqO6jg7g7EEEdQeyu6QC0ggEHqFFupGllLexJX2RraW4AEmMDZkv8A3UGra5c4G3YZxHm1Su//ANfn8ldByIIJDh0I6hSBhWqF3x5zIaxzq6gHIsefeaPQrRq+jqLfWS0tbC+GojOzmOGy6FEjKUHmjZ69vRuoaaiUk/7yLg4tlNsyaibUWydrjt70ROzmH1CzoVLrNda2zV8dZbZ3wTsO+7TyPoQrIaa6jUmUwilrOGmujB7zCdhJ6tVhRuFPlLc0fFcCnaZ1aPih81/fMkFF8X1SjXgiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAL4SANyQAFh8nyS243QOqrpUNjaPus33c4+QCr9nOqV1v5fT25zqCgPLZp2e8epXjVrxp77lph+E1755wWUfN7fsmXLdSLFjjXsfOKqqHSGE7nf1PZatiuRZNqDcXOhb9V2OI++9g9+T+UFRTp7iFVmF58IF7aOM8U858vLfzVp7RbaW02+GioYmxwRN2AA/deVNzrPN8kWN/RtMLj2VNa6r6vp8Nsz1QxiGJkbSSGjYbncrmiKWa0EREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREBdc0scMTpJntZG0blzjsAFhsrym2YxQuqLlO0O29yIfeefQKuWdah3XKpHxB7qW3b+7Cx3Nw9V4Va8afLqW2HYRWvnmuUfP8eZJeeawU1D4lFjjRU1I5Gc/cb8PNQxJLecuvDWvdPX1sh5N5kN+XYLIYNhVyyysDKVhio2n7SocOQ+HmVZPDsRtmK0Qht8IMpHvzOHvOKixjUuHnLY2GtcWWCR7OitVT+7vp6GiYBpDTW8R1uRltTVcnNgH3GfHzUtwRRwxNjhY2ONo2DWjYBc0U6FOMFlE1K7va15PXWln9EERF9kUIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAndEQECa74Z9Fn/4gt8e0Mnu1LGjofzKHFdO70EF0t1RRVTQ6GZhY4H1VQcpss2P3+rts4O8Tzwn8zexVbc0tMtS2ZvvDuIu4pdhUfijt6foxS3LSvKX4xk0TnvP0KpIjmb2HkVpq+H91HjJxeaL+vQhcU5Up7Mu7G9skbXsILXAEEdwuSjzRTIzfMTjgnfxVVH9k7zIHQ/opDVxCSnFSRyq6t5W1aVGW6YREX0eAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBEXXUTx008ks0gjiY0uc9x2AHqUB9RcPFj/ADt/UJ4sf52/qEM5M5ogIPQ7/BEMBEREAREQBERARFH9x1oyGfK5bFhWOQXB9FIS+aaaRgJHIAMYSe/cbbdEBICKNYdWMkt12o6PUDFPobKlpjgrKeTxI3g8hxcdxzP6jsCpKAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA" alt="Slatkarnica Palma" class="nav-logo">
+  <ul class="nav-links">
+    <li><a href="#hero">Почетна</a></li>
+    <li><a href="#menu">Мени</a></li>
+    <li><a href="#how">Нарачка</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+  <button class="nav-cart" onclick="toggleCart()">
+    🛒 Кошничка
+    <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+  <button class="nav-mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <span class="hero-label">Традиција на вкус · Скопје</span>
+    <h1 class="hero-title">
+      Секој повод<br>заслужува<br><span>совршен колач</span>
+    </h1>
+    <p class="hero-desc">
+      Во Сладкарница Палма пеchеме со страст и традиција. 
+      Нарачајте онлајн, изберете го вашиот омилен слаткиш 
+      и подигнете го кога ви одговара.
+    </p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">Разгледај мени</a>
+      <a href="#how" class="btn-secondary">Како се нарачува?</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-cake-grid">
+      <div class="hero-cake-card"><div class="hero-cake-emoji">🎂</div></div>
+      <div class="hero-cake-card"><div class="hero-cake-emoji">🍰</div></div>
+      <div class="hero-cake-card"><div class="hero-cake-emoji">🧁</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="menu">
+  <span class="section-label">Наша понуда</span>
+  <h2 class="section-title">Изберете <span>категорија</span></h2>
+  <div class="divider"></div>
+  <p class="section-subtitle">Рачно изработени слаткиши со најквалитетни состојки, секој ден свежо испечени.</p>
+
+  <div class="cat-grid">
+    <div class="cat-card active" onclick="filterProducts('all',this)">
+      <span class="cat-icon">🍽️</span>
+      <div class="cat-name">Сè</div>
+      <div class="cat-count">сите производи</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('torta',this)">
+      <span class="cat-icon">🎂</span>
+      <div class="cat-name">Торти</div>
+      <div class="cat-count">свечени торти</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('rezan',this)">
+      <span class="cat-icon">🍰</span>
+      <div class="cat-name">Резани колачи</div>
+      <div class="cat-count">по парче</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('sitni',this)">
+      <span class="cat-icon">🧁</span>
+      <div class="cat-name">Ситни колачи</div>
+      <div class="cat-count">мали слаткиши</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('pecivo',this)">
+      <span class="cat-icon">🥐</span>
+      <div class="cat-name">Слатко пецivo</div>
+      <div class="cat-count">кроасани, бурек</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('sezonski',this)">
+      <span class="cat-icon">⭐</span>
+      <div class="cat-name">Сезонски</div>
+      <div class="cat-count">специјалитети</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <span class="section-label">Свеже испечено</span>
+  <h2 class="section-title">Нашите <span>специјалитети</span></h2>
+  <div class="divider" style="margin-bottom:56px"></div>
+
+  <div class="product-grid" id="productGrid">
+    <!-- Products injected by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <span class="section-label" style="color:var(--red)">Лесно и брзо</span>
+  <h2 class="section-title">Како се <span>нарачува?</span></h2>
+  <div class="divider" style="margin-bottom:56px"></div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <span class="step-icon">🛍️</span>
+      <div class="step-title">Изберете</div>
+      <p class="step-desc">Прелистајте го менито и додадете ги вашите омилени слаткиши во кошничката.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <span class="step-icon">📝</span>
+      <div class="step-title">Нарачајте</div>
+      <p class="step-desc">Пополнете ги вашите податоци и изберете го саканото датум и час за подигнување.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <span class="step-icon">💳</span>
+      <div class="step-title">Платете</div>
+      <p class="step-desc">Плаќање со картичка онлајн или во готово при подигнувањето на нарачката.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <span class="step-icon">🎁</span>
+      <div class="step-title">Подигнете</div>
+      <p class="step-desc">Дојдете во нашата сладкарница и подигнете ја вашата свежо приготвена нарачка.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section style="background:var(--cream)" id="contact">
+  <span class="section-label">Каде сме</span>
+  <h2 class="section-title">Посетете <span>нè</span></h2>
+  <div class="divider" style="margin-bottom:56px"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;max-width:900px;margin:0 auto;text-align:center">
+    <div>
+      <div style="font-size:2.5rem;margin-bottom:16px">📍</div>
+      <h4 style="font-family:'Playfair Display',serif;margin-bottom:8px">Адреса</h4>
+      <p style="font-size:.85rem;color:var(--gray);line-height:1.7">ул. Македонија бб<br>1000 Скопје</p>
+    </div>
+    <div>
+      <div style="font-size:2.5rem;margin-bottom:16px">🕐</div>
+      <h4 style="font-family:'Playfair Display',serif;margin-bottom:8px">Работно време</h4>
+      <p style="font-size:.85rem;color:var(--gray);line-height:1.7">Пон–Саб: 07:00 – 21:00<br>Недела: 08:00 – 20:00</p>
+    </div>
+    <div>
+      <div style="font-size:2.5rem;margin-bottom:16px">📞</div>
+      <h4 style="font-family:'Playfair Display',serif;margin-bottom:8px">Контакт</h4>
+      <p style="font-size:.85rem;color:var(--gray);line-height:1.7">+389 2 123 456<br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3040515c5d5170555d51595c1e535f5d">[email&#160;protected]</a></p>
+    </div>
+    <div>
+      <div style="font-size:2.5rem;margin-bottom:16px">💬</div>
+      <h4 style="font-family:'Playfair Display',serif;margin-bottom:8px">Социјални</h4>
+      <p style="font-size:.85rem;color:var(--gray);line-height:1.7">Instagram: @palma.mk<br>Facebook: Palma Скопје</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAI1AzQDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIBQYCAwQBCf/EAEkQAAEDAwIEAwQIBQIEBAUFAQEAAgMEBQYHERIhMUETUWEIInGBFBUjMkJSkaEzYnKxwSTRFhdD4VSCkvElU3Si8DRjc4OUsv/EABsBAQACAwEBAAAAAAAAAAAAAAAEBQEGBwMC/8QAOBEAAgECBAMFCAIBBAIDAAAAAAECAwQFERIxBiFBExQiUXEyYYGhscHR4ULwkSMzUvEWJGJykv/aAAwDAQACEQMRAD8AtSiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIi8lxuVHbYTLX1MVPGOe8jgFhvLczGLk8luevdN1FuR6y2S3cUduY+tmHLce6z9Vo0+cZ1lspistNJBA7kPCYRy9XLxlcwXJcy3oYHdVFrmlCPnLkWArrlRUDC6tqoYGjnu94C0u8asYvbiWtqzUyD8MQ3/dR9b9I8jvDxNkF08IO5lpcXlbrZtHMcoQ01TZayQdTIeX6L511p+ysvU9u64bb/AO9Vc35RXL/Jrdx10aXFtrtTn+RkJWDm1Pza4kigt7owenBASpwt+K2S3gClttMzbvwArLRU8MQ2iiY34NAWOyqy9qQWI2FL/at8/wD7MrZJW6lXDnw3BoP5WcP+F5ZbHqJN70jbmf8Az/8AZWi2RO657yZ6LiFw9ijFfAqlNY87h5vjuu3o4lY2oOV0Z3ndd49u54lb/ZcJIo5BtIxrh5Ebr5dp5SPaPEz/AJUYlP4cryGkd7t3rY3Ds5yzdu1Ryqj2Ar2zt8pGgqyFxxmzXFpbV26nk274ARbIUAXZTUYqKyN0REX0eIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARFoWrebeHVx2Sg4hPV8nygdIx8VoqVHT5ll5e4fZyqzi1nb7Y5LUrfqBplrFcI2Wr6RkFDTjlS0xPFIfUqMZ3ue97nu4nO5uJ5lTLWVk9ZVS1NZK6aeU7ue47/slYVVfWqvbJHV8P0Q2FCLb8MuX9vciM5FVxLKXMlh7tiJCiWPFXJKF2kpiYGDiySY6j8oWKX0MHVbm9gjbFE2NvIAdVj0VzpwXkRqtarOtN1KjzZz2acWsjrfQxnBD2NhHJxSS2RkAHuFfXCv4hXBx5NhZu34lSXTUI1dGjuiXNkL6sJRi0vBn1ERWJrYREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARCsVf7/bbDRuqLpVRwsA5An3j8AsNpc2fUISnJRis2zKrC5Dk9ox+Ay3Osji8mA7uPwChfM9ZaysElPj0ZpYDy8d/wB8/DyWr4xhWQ5rVGplMzYHH36qpJ5/BRZXOb001mzYbfANEO2vp6I+XU23Kdaaype6nx2k8Jh5CWQbuPwCwVqwzL85qBU3SWaKmcd/EqSdtvRqmHDdNbJjbGyGIVlZ3mmG+x9B2W8AAAAAAAAAcgERFbHMgiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgC13J8Ps2SQubcaRhlI5SsGzx81sSLDipLJnpTqzpS103kytGdaV3PH+OqtvFXUA5nhHvsHqO6jg7g7EEEdQeyu6QC0ggEHqFFupGllLexJX2RraW4AEmMDZkv8A3UGra5c4G3YZxHm1Su//ANfn8ldByIIJDh0I6hSBhWqF3x5zIaxzq6gHIsefeaPQrRq+jqLfWS0tbC+GojOzmOGy6FEjKUHmjZ69vRuoaaiUk/7yLg4tlNsyaibUWydrjt70ROzmH1CzoVLrNda2zV8dZbZ3wTsO+7TyPoQrIaa6jUmUwilrOGmujB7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bHqJN70jbmf8Az/8AZWi2RO657yZ6LiFw9ijFfAqlNY87h5vjuu3o4lY2oOV0Z3ndd49u54lb/ZcJIo5BtIxrh5Ebr5dp5SPaPEz/AJUYlP4cryGkd7t3rY3Ds5yzdu1Ryqj2Ar2zt8pGgqyFxxmzXFpbV26nk274ARbIUAXZTUYqKyN0REX0eIREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARFoWrebeHVx2Sg4hPV8nygdIx8VoqVHT5ll5e4fZyqzi1nb7Y5LUrfqBplrFcI2Wr6RkFDTjlS0xPFIfUqMZ3ue97nu4nO5uJ5lTLWVk9ZVS1NZK6aeU7ue47/slYVVfWqvbJHV8P0Q2FCLb8MuX9vciM5FVxLKXMlh7tiJCiWPFXJKF2kpiYGDiySY6j8oWKX0MHVbm9gjbFE2NvIAdVj0VzpwXkRqtarOtN1KjzZz2acWsjrfQxnBD2NhHJxSS2RkAHuFfXCv4hXBx5NhZu34lSXTUI1dGjuiXNkL6sJRi0vBn1ERWJrYREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREARCsVf7/bbDRuqLpVRwsA5An3j8AsNpc2fUISnJRis2zKrC5Dk9ox+Ay3Osji8mA7uPwChfM9ZaysElPj0ZpYDy8d/wB8/DyWr4xhWQ5rVGplMzYHH36qpJ5/BRZXOb001mzYbfANEO2vp6I+XU23Kdaaype6nx2k8Jh5CWQbuPwCwVqwzL85qBU3SWaKmcd/EqSdtvRqmHDdNbJjbGyGIVlZ3mmG+x9B2W8AAAAAAAAAcgERFbHMgiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgC13J8Ps2SQubcaRhlI5SsGzx81sSLDipLJnpTqzpS103kytGdaV3PH+OqtvFXUA5nhHvsHqO6jg7g7EEEdQeyu6QC0ggEHqFFupGllLexJX2RraW4AEmMDZkv8A3UGra5c4G3YZxHm1Su//ANfn8ldByIIJDh0I6hSBhWqF3x5zIaxzq6gHIsefeaPQrRq+jqLfWS0tbC+GojOzmOGy6FEjKUHmjZ69vRuoaaiUk/7yLg4tlNsyaibUWydrjt70ROzmH1CzoVLrNda2zV8dZbZ3wTsO+7TyPoQrIaa6jUmUwilrOGmujB7zCdhJ6tVhRuFPlLc0fFcCnaZ1aPih81/fMkFF8X1SjXgiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAL4SANyQAFh8nyS243QOqrpUNjaPus33c4+QCr9nOqV1v5fT25zqCgPLZp2e8epXjVrxp77lph+E1755wWUfN7fsmXLdSLFjjXsfOKqqHSGE7nf1PZatiuRZNqDcXOhb9V2OI++9g9+T+UFRTp7iFVmF58IF7aOM8U858vLfzVp7RbaW02+GioYmxwRN2AA/deVNzrPN8kWN/RtMLj2VNa6r6vp8Nsz1QxiGJkbSSGjYbncrmiKWa0EREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREBdc0scMTpJntZG0blzjsAFhsrym2YxQuqLlO0O29yIfeefQKuWdah3XKpHxB7qW3b+7Cx3Nw9V4Va8afLqW2HYRWvnmuUfP8eZJeeawU1D4lFjjRU1I5Gc/cb8PNQxJLecuvDWvdPX1sh5N5kN+XYLIYNhVyyysDKVhio2n7SocOQ+HmVZPDsRtmK0Qht8IMpHvzOHvOKixjUuHnLY2GtcWWCR7OitVT+7vp6GiYBpDTW8R1uRltTVcnNgH3GfHzUtwRRwxNjhY2ONo2DWjYBc0U6FOMFlE1K7va15PXWln9EERF9kUIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAndEQECa74Z9Fn/4gt8e0Mnu1LGjofzKHFdO70EF0t1RRVTQ6GZhY4H1VQcpss2P3+rts4O8Tzwn8zexVbc0tMtS2ZvvDuIu4pdhUfijt6foxS3LSvKX4xk0TnvP0KpIjmb2HkVpq+H91HjJxeaL+vQhcU5Up7Mu7G9skbXsILXAEEdwuSjzRTIzfMTjgnfxVVH9k7zIHQ/opDVxCSnFSRyq6t5W1aVGW6YREX0eAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBEXXUTx008ks0gjiY0uc9x2AHqUB9RcPFj/ADt/UJ4sf52/qEM5M5ogIPQ7/BEMBEREAREQBERARFH9x1oyGfK5bFhWOQXB9FIS+aaaRgJHIAMYSe/cbbdEBICKNYdWMkt12o6PUDFPobKlpjgrKeTxI3g8hxcdxzP6jsCpKAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiA" alt="Palma">
+      <p>Сладкарница Палма – место каде секој слаткиш е изработен со љубов и традиција. Нарачајте онлајн и уживајте во вкусот.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Брзи врски</h4>
+      <ul>
+        <li><a href="#hero">Почетна</a></li>
+        <li><a href="#menu">Мени</a></li>
+        <li><a href="#how">Нарачка</a></li>
+        <li><a href="#contact">Контакт</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Информации</h4>
+      <ul>
+        <li><a href="#">Политика за приватност</a></li>
+        <li><a href="#">Услови за користење</a></li>
+        <li><a href="#">Алергени</a></li>
+        <li><a href="#">За нас</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Сладкарница Палма. Сите права задржани. Изработено со <span>♥</span> во Скопје.
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Вашата кошничка</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span>🧁</span>
+      <p>Кошничката е празна.<br>Изберете нешто вкусно!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Вкупно:</span>
+      <span id="cartTotal">0 ден.</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Продолжи со нарачката →</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 class="modal-title">Нарачка</h2>
+    <p class="modal-subtitle">Пополнете ги вашите податоци за да ја завршите нарачката.</p>
+
+    <div class="order-summary">
+      <div class="order-summary-title">📦 Преглед на нарачката</div>
+      <div id="modalSummaryItems"></div>
+      <div class="summary-total">
+        <span>Вкупно за плаќање:</span>
+        <span id="modalTotal" style="color:var(--red)">0 ден.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Ime i Prezime</label>
+      <input type="text" id="fname" placeholder="Вашето ime и презиме" required>
+    </div>
+    <div class="form-group">
+      <label>Телефон</label>
+      <input type="tel" id="fphone" placeholder="+389 70 xxx xxx" required>
+    </div>
+    <div class="form-group">
+      <label>Е-пошта</label>
+      <input type="email" id="femail" placeholder="email@primer.com" required>
+    </div>
+    <div class="form-group">
+      <label>Датум и час за подигнување</label>
+      <input type="datetime-local" id="fpickup" required>
+    </div>
+    <div class="form-group">
+      <label>Напомена (опционално)</label>
+      <textarea id="fnote" placeholder="Специјални желби, натписи на тортата..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Начин на плаќање</label>
+      <div class="payment-options">
+        <div class="pay-option selected" id="payCard" onclick="selectPayment('card')">
+          <span class="pay-option-icon">💳</span>
+          <span class="pay-option-title">Картичка онлајн</span>
+          <span class="pay-option-sub">Visa, Mastercard</span>
+        </div>
+        <div class="pay-option" id="payCash" onclick="selectPayment('cash')">
+          <span class="pay-option-icon">💵</span>
+          <span class="pay-option-title">Во продавница</span>
+          <span class="pay-option-sub">При подигнување</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-fields visible" id="cardFields">
+      <div class="form-group">
+        <label>Број на картичка</label>
+        <input type="text" id="fcard" placeholder="1234 5678 9012 3456" maxlength="19">
+      </div>
+      <div class="card-row">
+        <div class="form-group">
+          <label>Важи до</label>
+          <input type="text" id="fexp" placeholder="MM/GG" maxlength="5">
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input type="text" id="fcvv" placeholder="123" maxlength="3">
+        </div>
+      </div>
+      <div class="komercijalna-note">
+        🏦 <span>Плаќањето преку <strong>Комерцијална Банка</strong> ускоро ќе биде достапно. Засега можете да платите со стандардна картичка или во продавница.</span>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="width:100%;padding:16px;font-size:.88rem" onclick="submitOrder()">
+      Потврди нарачката →
+    </button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+  <div class="success-box">
+    <span class="success-icon">🎉</span>
+    <h2>Нарачката е примена!</h2>
+    <p>Ви благодариме! Ќе добиете потврда на вашата е-пошта. Ве очекуваме да ја подигнете вашата нарачка во договореното време.</p>
+    <button class="btn-primary" onclick="closeSuccess()">Назад кон менито</button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── DATA ──
+const products = [
+  { id:1, name:'Chocolate Heaven Торта', desc:'Богата торта со три слоја чоколадна крема и ганаш.', price:1800, emoji:'🎂', cat:'torta', badge:'Хит' },
+  { id:2, name:'Јагода-Ванила Торта', desc:'Свежа торта со домашен ванила крем и јагоди.', price:1600, emoji:'🍓', cat:'torta', badge:null },
+  { id:3, name:'Добош Торта', desc:'Класична унгарска торта со карамел и какао крем.', price:1900, emoji:'🎂', cat:'torta', badge:'Класик' },
+  { id:4, name:'Тирамису парче', desc:'Автентично италијанско тирамису со маскарпоне.', price:220, emoji:'🍰', cat:'rezan', badge:null },
+  { id:5, name:'Крем-пита парче', desc:'Класична крем пита со тенки кори и кремаст полнеж.', price:180, emoji:'🥧', cat:'rezan', badge:'Омилено' },
+  { id:6, name:'Баклава парче', desc:'Хрскава баклава со орев и мед, домашна рецептура.', price:150, emoji:'🍯', cat:'rezan', badge:null },
+  { id:7, name:'Мафини', desc:'Свежи мафини со чоколада, боровинки или банана. (1 парче)', price:80, emoji:'🧁', cat:'sitni', badge:null },
+  { id:8, name:'Petit four', desc:'Асортиман ситни колачи – 12 парчиња, различни вкусови.', price:480, emoji:'🍬', cat:'sitni', badge:'Асортиман' },
+  { id:9, name:'Пралини', desc:'Рачно правени чоколадни пралини, кутија 250г.', price:650, emoji:'🍫', cat:'sitni', badge:null },
+  { id:10, name:'Кроасан – чоколада', desc:'Маслен кроасан со чоколадна крема, свеже испечен.', price:110, emoji:'🥐', cat:'pecivo', badge:'Свежо' },
+  { id:11, name:'Штрудла со јаболка', desc:'Домашна штрудла со свежи јаболка и цимет.', price:140, emoji:'🥧', cat:'pecivo', badge:null },
+  { id:12, name:'Велигденска торта', desc:'Специјална сезонска торта за празнична трпеза.', price:2200, emoji:'🐣', cat:'sezonski', badge:'Сезонски' },
+];
+
+let cart = [];
+let paymentMethod = 'card';
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productGrid');
+  const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <span style="font-size:5rem">${p.emoji}</span>
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price.toLocaleString('mk')} <span>ден.</span></div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="Додај во кошничка">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderProducts();
+
+function filterProducts(cat, el) {
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── CART ──
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCartUI();
+  flashCart();
+}
+
+function flashCart() {
+  const btn = document.querySelector('.nav-cart');
+  btn.style.transform = 'scale(1.12)';
+  setTimeout(() => btn.style.transform = '', 200);
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('cartTotal').textContent = total.toLocaleString('mk') + ' ден.';
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<div class="cart-empty"><span>🧁</span><p>Кошничката е празна.<br>Изберете нешто вкусно!</p></div>';
+    footerEl.style.display = 'none';
+    return;
+  }
+  footerEl.style.display = 'block';
+  itemsEl.innerHTML = cart.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">${(i.price * i.qty).toLocaleString('mk')} ден.</div>
+      </div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+        <span class="qty-num">${i.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  const i = cart.find(x => x.id === id);
+  if (!i) return;
+  i.qty += delta;
+  if (i.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+// ── CHECKOUT ──
+function openCheckout() {
+  toggleCart();
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('modalSummaryItems').innerHTML = cart.map(i =>
+    `<div class="summary-item"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>${(i.price*i.qty).toLocaleString('mk')} ден.</span></div>`
+  ).join('');
+  document.getElementById('modalTotal').textContent = total.toLocaleString('mk') + ' ден.';
+
+  // Set min datetime to now+1h
+  const now = new Date(Date.now() + 3600000);
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('fpickup').min = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+  document.getElementById('orderModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('orderModal').classList.remove('open');
+}
+
+function selectPayment(method) {
+  paymentMethod = method;
+  document.getElementById('payCard').classList.toggle('selected', method === 'card');
+  document.getElementById('payCash').classList.toggle('selected', method === 'cash');
+  document.getElementById('cardFields').classList.toggle('visible', method === 'card');
+}
+
+function submitOrder() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const pickup = document.getElementById('fpickup').value;
+  if (!name || !phone || !email || !pickup) {
+    alert('Ве молиме пополнете ги сите задолжителни полиња.'); return;
+  }
+  if (paymentMethod === 'card') {
+    const card = document.getElementById('fcard').value.trim();
+    const exp = document.getElementById('fexp').value.trim();
+    const cvv = document.getElementById('fcvv').value.trim();
+    if (!card || !exp || !cvv) { alert('Ве молиме пополнете ги податоците за картичката.'); return; }
+  }
+  closeModal();
+  cart = [];
+  updateCartUI();
+  document.getElementById('successModal').classList.add('open');
+}
+
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  document.getElementById('navbar').classList.toggle('mobile-open');
+}
+
+// ── CARD FORMAT ──
+document.addEventListener('input', e => {
+  if (e.target.id === 'fcard') {
+    e.target.value = e.target.value.repla
